@@ -1,0 +1,62 @@
+# =========================
+# Node.js
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Package Manager
+.pnpm-store/
+.npm/
+
+# =========================
+# VitePress
+# =========================
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
+# Vite Cache
+.vite/
+
+# =========================
+# Build
+# =========================
+dist/
+.temp/
+cache/
+
+# =========================
+# Python（后续生成脚本会用）
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+.env
+
+# =========================
+# macOS
+# =========================
+.DS_Store
+
+# =========================
+# IDE
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# Temporary Files
+# =========================
+*.tmp
+*.swp
+*.swo
