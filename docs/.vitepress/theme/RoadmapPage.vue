@@ -2,48 +2,44 @@
 import { withBase } from 'vitepress'
 
 const stages = [
-  ['01', '基础能力', '数学、机器学习与深度学习', '建立能推导、能验证的理论基础。', '/foundation/'],
-  ['02', '模型方法', 'Transformer、LLM 与表示学习', '理解主流架构与训练范式。', '/foundation/llm/'],
-  ['03', '核心任务', 'CV、NLP 与多模态', '掌握不同问题的建模与评估。', '/tasks/'],
-  ['04', '检索与生成', 'Embedding、RAG 与智能体', '构建可靠、可控的智能应用。', '/tasks/rag/'],
-  ['05', '工程实践', '训练、部署与系统设计', '让模型能力稳定地服务真实业务。', '/projects/'],
-  ['06', '复盘进阶', '项目表达与面试准备', '通过项目复盘形成自己的方法论。', '/interview/']
+  { number: '01', title: '基础能力', subtitle: '建立共同语言', description: '先掌握数学、Python、机器学习与深度学习基础，为后续模型和系统学习建立可推导的底层认知。', link: '/foundation/', items: ['线性代数与概率统计', '机器学习基本范式', '神经网络与反向传播', 'PyTorch 与工程基础'] },
+  { number: '02', title: '模型与表示', subtitle: '理解能力来源', description: '沿着网络结构、注意力与表示学习，理解现代模型如何训练、表达和迁移知识。', link: '/models/', items: ['CNN、ViT 与 Transformer', 'Embedding 与相似度', '预训练与指令微调', '长上下文与推理优化'] },
+  { number: '03', title: '任务与方法', subtitle: '形成任务视角', description: '学习视觉、语言、多模态和检索任务的输入输出、评价指标、主流方案与工程取舍。', link: '/tasks/', items: ['CV 与 NLP 基础任务', '多模态理解与生成', '搜索与排序', 'RAG 与智能体'] },
+  { number: '04', title: '项目实践', subtitle: '完成闭环', description: '通过端到端项目练习需求拆解、数据建设、方案选型、离线评测与上线迭代。', link: '/projects/', items: ['搜索与知识系统', '文档智能', '内容理解与生成', '行业智能'] }
 ]
 </script>
 
 <template>
-  <div class="roadmap-page">
-    <header class="roadmap-hero">
-      <p>LEARNING PATH</p>
-      <h1>从基础，到落地。</h1>
-      <span aria-hidden="true" />
-      <div>
-        <p>这条路线以“理解原理、完成实践、建立系统能力”为主线，帮助你从零散知识走向可复用的工程判断。</p>
-        <a :href="withBase('/foundation/')">从基础能力开始&nbsp;&nbsp;→</a>
-      </div>
+  <main class="reading-roadmap">
+    <header class="reading-roadmap__header">
+      <p>READING GUIDE</p>
+      <h1>学习路线</h1>
+      <p>这不是一张必须逐项通关的清单，而是一份阅读指南。建议先建立基础，再围绕真实任务与项目反复回看相关章节。</p>
     </header>
 
-    <section class="roadmap-track" aria-label="学习阶段">
-      <ol>
-        <li v-for="([number, title, _, __, link]) in stages" :key="number">
-          <a :href="withBase(link)"><span>{{ number }}</span><strong>{{ title }}</strong></a>
-        </li>
-      </ol>
-    </section>
+    <nav class="reading-roadmap__index" aria-label="阶段索引">
+      <a v-for="stage in stages" :key="stage.number" :href="`#stage-${stage.number}`"><span>{{ stage.number }}</span>{{ stage.title }}</a>
+    </nav>
 
-    <section class="roadmap-stages" aria-label="阶段说明">
-      <article v-for="([number, title, topics, description, link]) in stages" :key="number">
-        <p>{{ number }}</p>
-        <h2>{{ title }}</h2>
-        <h3>{{ topics }}</h3>
-        <p>{{ description }}</p>
-        <a :href="withBase(link)">进入该阶段 <span>→</span></a>
-      </article>
-    </section>
+    <ol class="reading-chapters">
+      <li v-for="stage in stages" :id="`stage-${stage.number}`" :key="stage.number">
+        <div class="reading-chapter__number">{{ stage.number }}</div>
+        <div class="reading-chapter__intro">
+          <p>{{ stage.subtitle }}</p>
+          <h2>{{ stage.title }}</h2>
+          <p>{{ stage.description }}</p>
+          <a :href="withBase(stage.link)">进入本阶段 →</a>
+        </div>
+        <ol class="reading-chapter__items">
+          <li v-for="(item, index) in stage.items" :key="item"><span>{{ stage.number }}.{{ index + 1 }}</span>{{ item }}</li>
+        </ol>
+      </li>
+    </ol>
 
-    <footer class="roadmap-note">
-      <p>学习不是线性的通关，而是在真实问题里反复回到基础、补齐短板、建立判断。</p>
-      <a :href="withBase('/projects/')">查看项目实战&nbsp;&nbsp;→</a>
+    <footer class="reading-roadmap__footer">
+      <strong>推荐节奏</strong>
+      <p>基础阅读约占 30%，模型、任务与项目实践约占 70%。遇到具体问题时，沿相关知识链接按需回看。</p>
+      <a :href="withBase('/foundation/')">从第一部分开始 →</a>
     </footer>
-  </div>
+  </main>
 </template>

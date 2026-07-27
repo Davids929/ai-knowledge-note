@@ -1,60 +1,88 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
+
+const parts = [
+  {
+    number: '第一部分',
+    title: '基础理论',
+    description: '建立理解模型、训练、数据与评估所需的底层能力。',
+    link: '/foundation/',
+    chapters: ['数学基础', '机器学习', '深度学习', '工程基础']
+  },
+  {
+    number: '第二部分',
+    title: '模型与表示',
+    description: '从经典网络结构走向 Transformer、LLM 与向量表示。',
+    link: '/models/',
+    chapters: ['基础架构', '表示与检索模型', '语言模型', '模型选型']
+  },
+  {
+    number: '第三部分',
+    title: '任务与方法',
+    description: '围绕视觉、语言、多模态、搜索与生成建立任务视角，并在任务内讨论工程取舍。',
+    link: '/tasks/',
+    chapters: ['计算机视觉', '自然语言处理', '多模态', 'RAG 与智能体']
+  },
+  {
+    number: '第四部分',
+    title: '项目实战',
+    description: '把模型能力组织成可评估、可迭代、可上线的完整系统。',
+    link: '/projects/',
+    chapters: ['知识库与 RAG', '文档智能', '多模态问答', '内容生成']
+  },
+]
 </script>
 
 <template>
-  <div class="knowledge-home">
-    <div class="home-intro">
-      <div class="home-intro__copy">
-        <h1>AI 算法工程师知识库</h1>
-        <span class="home-rule" aria-hidden="true" />
-        <p class="home-summary">
-          面向算法工程师的系统化知识与实战指南，覆盖机器学习、深度学习、大模型与工程落地，帮助你建立扎实的理论基础与工程能力。
-        </p>
-        <div class="home-actions">
-          <a class="home-button home-button--primary" :href="withBase('/roadmap')">开始学习&nbsp;&nbsp;→</a>
-        </div>
-      </div>
-      <div class="home-intro__art">
-        <img :src="withBase('/illustrations/ai-knowledge-brain.png')" alt="融合数学与神经网络元素的脑部科学插画">
-      </div>
-    </div>
-
-    <div class="home-map" aria-label="知识库概览">
-      <div class="topic-index" aria-label="主题索引">
-        <div>
-          <h2>主题索引</h2>
-          <a :href="withBase('/foundation/')">机器学习基础 <span>→</span></a>
-          <a :href="withBase('/foundation/deep-learning/')">深度学习 <span>→</span></a>
-          <a :href="withBase('/foundation/llm/')">大模型与预训练 <span>→</span></a>
-          <a :href="withBase('/foundation/engineering/')">工程与部署 <span>→</span></a>
-          <a :href="withBase('/foundation/data-evaluation/')">数据与评估 <span>→</span></a>
-        </div>
-        <a class="topic-index__all" :href="withBase('/foundation/')">浏览全部主题 <span>→</span></a>
+  <main class="book-home">
+    <section class="book-landing">
+      <div class="book-cover" aria-label="AI Knowledge Note 封面">
+        <p class="book-cover__edition">ONLINE BOOK · 2026</p>
+        <h1>AI<br>Knowledge<br>Note</h1>
+        <img :src="withBase('/illustrations/ai-knowledge-brain.png')" alt="脑部与数学图形科学插画">
+        <p class="book-cover__subtitle">算法工程师的系统化知识与实践</p>
       </div>
 
-      <div class="home-path" aria-label="推荐学习路径">
-        <div class="path-heading">
-          <h2>学习路径</h2>
-          <a :href="withBase('/roadmap')">查看完整路线 <span>→</span></a>
+      <div class="book-intro">
+        <p class="book-intro__eyebrow">开放、可运行、面向工程实践的 AI 教材</p>
+        <h2>AI 算法工程师知识库</h2>
+        <p class="book-intro__lead">把原理、代码、实验和工程判断放在同一条学习路径里。</p>
+        <p class="book-intro__body">内容覆盖数学基础、模型表示、多模态、RAG 与项目实战。每篇文章都优先回答：为什么这样做、如何实现、失败时怎样排查，以及如何把方法落到真实系统。</p>
+        <div class="book-intro__actions">
+          <a class="book-button book-button--primary" :href="withBase('/roadmap')">开始阅读</a>
+          <a class="book-button" :href="withBase('/foundation/')">浏览目录</a>
         </div>
-        <ol class="learning-steps">
-          <li><i class="step-marker" aria-hidden="true" /><span>01</span><h3>基础准备</h3><p>掌握线性代数、概率统计与 Python 基础。</p></li>
-          <li><i class="step-marker" aria-hidden="true" /><span>02</span><h3>机器学习基础</h3><p>理解经典算法与模型选择背后的逻辑。</p></li>
-          <li><i class="step-marker" aria-hidden="true" /><span>03</span><h3>深度学习核心</h3><p>系统学习神经网络、反向传播与优化体系。</p></li>
-          <li><i class="step-marker" aria-hidden="true" /><span>04</span><h3>大模型与预训练</h3><p>探索 Transformer 架构与预训练能力来源。</p></li>
-          <li><i class="step-marker" aria-hidden="true" /><span>05</span><h3>工程实践</h3><p>学习训练、调优、部署与工程化方法。</p></li>
-          <li><i class="step-marker" aria-hidden="true" /><span>06</span><h3>前沿探索</h3><p>阅读论文，跟踪领域动态，持续拓展边界。</p></li>
-        </ol>
+        <dl class="book-facts">
+          <div><dt>120+</dt><dd>知识主题</dd></div>
+          <div><dt>6</dt><dd>项目方向</dd></div>
+          <div><dt>持续更新</dt><dd>开放知识库</dd></div>
+        </dl>
       </div>
-    </div>
+    </section>
 
-    <div class="home-principles">
-      <blockquote>理论是地图，实践是旅程，工程是桥梁，<br>而好奇心是驱动我们不断前行的引擎。</blockquote>
-      <div class="principles-aside">
-        <img :src="withBase('/illustrations/academic-books.png')" alt="一摞学术书籍的科学插画">
-        <div><h2>近期更新</h2><p>知识体系持续整理与更新中。</p></div>
-      </div>
-    </div>
-  </div>
+    <section class="book-toc" aria-labelledby="book-toc-title">
+      <header>
+        <p>TABLE OF CONTENTS</p>
+        <h2 id="book-toc-title">全书目录</h2>
+        <a :href="withBase('/roadmap')">查看推荐学习路线 →</a>
+      </header>
+
+      <ol>
+        <li v-for="part in parts" :key="part.number">
+          <a :href="withBase(part.link)">
+            <span class="book-part__number">{{ part.number }}</span>
+            <span class="book-part__main"><strong>{{ part.title }}</strong><small>{{ part.description }}</small></span>
+            <span class="book-part__chapters">{{ part.chapters.join(' · ') }}</span>
+            <span class="book-part__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <section class="book-method">
+      <div><span>01</span><h2>原理与公式</h2><p>从问题出发推导关键公式，解释方法成立的条件与边界。</p></div>
+      <div><span>02</span><h2>代码与实验</h2><p>用可执行思路连接理论和实现，保留训练与评估细节。</p></div>
+      <div><span>03</span><h2>系统与实践</h2><p>讨论数据、性能、成本、部署与故障排查中的真实取舍。</p></div>
+    </section>
+  </main>
 </template>
